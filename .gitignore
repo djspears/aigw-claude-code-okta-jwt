@@ -1,0 +1,4 @@
+# token cache and run log written by tok when run from this folder
+.cache/
+helper.log
+.DS_Store

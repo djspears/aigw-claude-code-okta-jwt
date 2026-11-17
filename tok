@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Wrapper: runs aigw-token with your IdP settings. Usage: tok [login|status|logout|token]
+D="$(cd "$(dirname "$0")" && pwd)"
+export AIGW_AUTH_MODE=device
+export OIDC_ISSUER="https://<your-okta-domain>/oauth2/<auth-server-id>"   # e.g. .../oauth2/default
+export OIDC_CLIENT_ID="<native-app-client-id>"
+export OIDC_SCOPE="openid offline_access completions.write"
+export AIGW_DEVICE_PKCE=0
+export AIGW_TOKEN_CACHE="$D/.cache"
+export AIGW_TOKEN_LOG="$D/helper.log"
+exec "$D/aigw-token" "$@"
